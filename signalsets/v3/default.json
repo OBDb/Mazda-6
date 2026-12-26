@@ -409,6 +409,14 @@
   "signals": [
     {"id": "MAZDA6_BPV_OPEN", "path": "Engine", "fmt": { "len": 8, "max": 1, "div": 255, "unit": "scalar" }, "name": "Bypass valve"}
   ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "0432"}, "freq": 60, "filter": { "years": [2014] },
+  "signals": [
+    {"id": "MAZDA6_XD_COUNT", "path": "Engine.DPF", "fmt": { "len": 16, "max": 65535, "unit": "scalar" }, "name": "DPF regeneration counter", "description": "Experimental for GJ2FW XD 2.2 diesel 6MT."}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "0434"}, "freq": 60, "filter": { "years": [2014] },
+  "signals": [
+    {"id": "MAZDA6_XD_DIST", "path": "Engine.DPF", "fmt": {"bix": 8, "len": 24, "max": 25599.9984741211, "mul": 25, "div": 16384, "unit": "kilometers" }, "name": "Distance since DPF regeneration ended", "description": "Experimental for GJ2FW XD 2.2 diesel 6MT."}
+  ]},
 { "hdr": "7E0", "rax": "7E8", "cmd": {"22": "0435"}, "freq": 60, "filter": { "from": 2014 }, "dbgfilter": { "to": 2019, "from": 2021 },
   "signals": [
     {"id": "MAZDA6_OIL_DIL_CNT", "path": "Engine", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Oil dilution events", "description": "Monitors fuel dilution in your engine oil, which is when fuel (gasoline) mixes with the engine oil in the crankcase."}
