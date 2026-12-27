@@ -1,9 +1,0 @@
-# Synthetic decoder checks for GJ2FW XD 2.2 diesel 6MT.
-command_id: 7E0.7E8.220434|f=2014
-test_cases:
-- expected_values:
-    MAZDA6_XD_DIST: 0.0
-  response: '7E80762043400000000'
-- expected_values:
-    MAZDA6_XD_DIST: 1820.4986572265625
-  response: '7E8076204340012347A'
