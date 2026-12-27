@@ -4,19 +4,19 @@
     { "hdr": "7E1", "type": "transmission" }
   ],
   "commands": [
-{ "hdr": "720", "rax": "728", "cmd": {"22": "2A05"}, "freq": 1, "filter": { "from": 2012 }, "dbgfilter": { "to": 2018, "years": [2022, 2023, 2024] },
+{ "hdr": "720", "rax": "728", "cmd": {"22": "2A05"}, "freq": 1, "filter": { "from": 2012 }, "dbgfilter": { "to": 2013, "years": [2015, 2022, 2023, 2024] },
   "signals": [
     {"id": "MX5_TP_1_ND", "path": "Tires", "fmt": { "len": 8, "max": 3.5, "mul": 1373, "div": 100000, "nullmax": 3.5, "unit": "bars" }, "name": "Wheel 1 pressure"}
   ]},
-{ "hdr": "720", "rax": "728", "cmd": {"22": "2A06"}, "freq": 1, "filter": { "from": 2012 }, "dbgfilter": { "to": 2018, "years": [2022, 2023, 2024] },
+{ "hdr": "720", "rax": "728", "cmd": {"22": "2A06"}, "freq": 1, "filter": { "from": 2012 }, "dbgfilter": { "to": 2013, "years": [2015, 2022, 2023, 2024] },
   "signals": [
     {"id": "MX5_TP_2_ND", "path": "Tires", "fmt": { "len": 8, "max": 3.5, "mul": 1373, "div": 100000, "nullmax": 3.5, "unit": "bars" }, "name": "Wheel 2 pressure"}
   ]},
-{ "hdr": "720", "rax": "728", "cmd": {"22": "2A07"}, "freq": 1, "filter": { "from": 2012 }, "dbgfilter": { "to": 2018, "years": [2022, 2023, 2024] },
+{ "hdr": "720", "rax": "728", "cmd": {"22": "2A07"}, "freq": 1, "filter": { "from": 2012 }, "dbgfilter": { "to": 2013, "years": [2015, 2022, 2023, 2024] },
   "signals": [
     {"id": "MX5_TP_3_ND", "path": "Tires", "fmt": { "len": 8, "max": 3.5, "mul": 1373, "div": 100000, "nullmax": 3.5, "unit": "bars" }, "name": "Wheel 3 pressure"}
   ]},
-{ "hdr": "720", "rax": "728", "cmd": {"22": "2A08"}, "freq": 1, "filter": { "from": 2012 }, "dbgfilter": { "to": 2018, "years": [2022, 2023, 2024] },
+{ "hdr": "720", "rax": "728", "cmd": {"22": "2A08"}, "freq": 1, "filter": { "from": 2012 }, "dbgfilter": { "to": 2013, "years": [2015, 2022, 2023, 2024] },
   "signals": [
     {"id": "MX5_TP_4_ND", "path": "Tires", "fmt": { "len": 8, "max": 3.5, "mul": 1373, "div": 100000, "nullmax": 3.5, "unit": "bars" }, "name": "Wheel 4 pressure"}
   ]},
@@ -70,7 +70,7 @@
   "signals": [
     {"id": "MAZDA6_12V_T_726", "path": "Battery", "fmt": { "len": 8, "max": 100, "min": -40, "add": -40, "unit": "celsius" }, "name": "12V battery temperature"}
   ]},
-{ "hdr": "726", "rax": "72E", "cmd": {"22": "402A"}, "freq": 5, "dbgfilter": { "to": 2013, "from": 2015 },
+{ "hdr": "726", "rax": "72E", "cmd": {"22": "402A"}, "freq": 5, "dbgfilter": { "to": 2013, "years": [2015, 2016, 2018], "from": 2021 },
   "signals": [
     {"id": "MAZDA6_12V_V_726", "path": "Battery", "fmt": { "len": 16, "max": 65.535, "div": 1000, "nullmin": 0, "unit": "volts" }, "name": "12V battery voltage", "suggestedMetric": "starterBatteryVoltage"}
   ]},
@@ -281,6 +281,10 @@
   "signals": [
     {"id": "MAZDA6_GEN_CTRL", "path": "Engine", "fmt": { "len": 16, "max": 100, "mul": 0.003052, "unit": "percent" }, "name": "Generator control"}
   ]},
+{ "hdr": "7E0", "rax": "7E8", "cmd": {"22": "0380"}, "freq": 5, "filter": { "from": 2014 }, "dbgfilter": { "to": 2019, "from": 2021 },
+  "signals": [
+    {"id": "MAZDA6_DPF_REGEN", "path": "Engine", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Diesel particulate filter regeneration status", "description": "The current phase of the regeneration cycle. Lower values typically indicate normal operation with no active regeneration. Mid-range values indicate the regeneration process is in progress. Higher values represent later stages of the regeneration cycle. A value returning to 0 or near-zero indicates a completed regeneration cycle."}
+  ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "0382"}, "freq": 1,
   "signals": [
     {"id": "MAZDA6_PCM_MISF_ACCEL_CYL1_NORM", "path": "Engine", "fmt": { "len": 8, "max": 1.98, "min": -2, "div": 64, "sign": true, "unit": "scalar" }, "name": "Misfire acceleration, cylinder 1"}
@@ -408,6 +412,22 @@
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"22": "0427"}, "freq": 1,
   "signals": [
     {"id": "MAZDA6_BPV_OPEN", "path": "Engine", "fmt": { "len": 8, "max": 1, "div": 255, "unit": "scalar" }, "name": "Bypass valve"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "cmd": {"22": "042C"}, "freq": 30, "filter": { "from": 2014 }, "dbgfilter": { "to": 2019, "from": 2021 },
+  "signals": [
+    {"id": "MAZDA6_DPF_PM_ACC", "path": "Engine.DPF", "fmt": { "len": 16, "max": 100, "mul": 100, "div": 65535, "unit": "gramsPerLiter" }, "name": "Diesel particulate filter particulate matter accumulation"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "cmd": {"22": "042D"}, "freq": 30, "filter": { "from": 2014 }, "dbgfilter": { "to": 2019, "from": 2021 },
+  "signals": [
+    {"id": "MAZDA6_DPF_PM_GEN", "path": "Engine.DPF", "fmt": { "len": 16, "max": 100, "mul": 100, "div": 65535, "unit": "gramsPerLiter" }, "name": "Diesel particulate filter particulate matter generation"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "cmd": {"22": "0432"}, "freq": 3600, "filter": { "from": 2014 }, "dbgfilter": { "to": 2019, "from": 2021 },
+  "signals": [
+    {"id": "MAZDA6_DPF_REGEN_CNT", "path": "Engine.DPF", "fmt": { "len": 16, "max": 65535, "unit": "scalar" }, "name": "Diesel particulate filter regeneration count"}
+  ]},
+{ "hdr": "7E0", "rax": "7E8", "cmd": {"22": "0434"}, "freq": 30, "filter": { "from": 2014 }, "dbgfilter": { "to": 2019, "from": 2021 },
+  "signals": [
+    {"id": "MAZDA6_DPF_REGEN_DIST", "path": "Engine.DPF", "fmt": {"bix": 8, "len": 24, "max": 25600, "mul": 100, "div": 65535, "unit": "kilometers" }, "name": "Distance since last regeneration"}
   ]},
 { "hdr": "7E0", "rax": "7E8", "cmd": {"22": "0435"}, "freq": 60, "filter": { "from": 2014 }, "dbgfilter": { "to": 2019, "from": 2021 },
   "signals": [
